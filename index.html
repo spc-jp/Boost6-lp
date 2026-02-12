@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>夜勤明けでも、ちゃんと眠れる体へ。 | Boost6</title>
+    <meta name="description" content="数字で回復を見える化する、深層睡眠×美容整体院 Boost6。夜勤明けの疲れ、年齢のせいにしていませんか？">
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --bg-color: #FEFEFE;
+            --card-color: #F3EFEA;
+            --text-main: #433A2E;
+            --text-sub: #6E6A65;
+            --accent: #D8997F;
+            --accent-hover: #c5866d;
+            --shadow: rgba(63, 56, 44, 0.1);
+            --shadow-strong: rgba(63, 56, 44, 0.2);
+            --border-radius: 24px;
+            --font-base: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-base);
+            background-color: #f0f0f0; /* PC背景用 */
+            color: var(--text-main);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Layout Container (Mobile Center) --- */
+        .container {
+            max-width: 600px; /* スマホ幅制限 */
+            margin: 0 auto;
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            overflow-x: hidden;
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: 0.05em;
+        }
+
+        p {
+            font-size: 1.05rem; /* 少し大きめ */
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+        }
+
+        .text-sub {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+
+        .text-center { text-align: center; }
+        .text-accent { color: var(--accent); }
+        .font-bold { font-weight: 700; }
+
+        /* --- Components --- */
+        .section {
+            padding: 4rem 1.5rem;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 20px var(--shadow);
+        }
+
+        .btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border: none;
+            line-height: 1.2;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(216, 153, 127, 0.4);
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background-color: #fff;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        /* --- Header --- */
+        header {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+            color: var(--text-sub);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 2rem 1.5rem 4rem;
+            text-align: center;
+        }
+
+        .hero-subtitle {
+            display: inline-block;
+            font-size: 0.9rem;
+            color: var(--accent);
+            background: var(--card-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .hero-message {
+            font-size: 1rem;
+            margin-bottom: 3rem;
+            color: var(--text-sub);
+        }
+
+        .hero-microcopy {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            margin-top: 1.5rem;
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .check-badge {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .check-badge::before {
+            content: "✔";
+            color: var(--accent);
+        }
+
+        /* --- Pain Points Section --- */
+        .pain-points {
+            background-color: #fff;
+        }
+
+        .pain-list {
+            list-style: none;
+        }
+
+        .pain-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding-bottom: 0.5rem;
+        }
+
+        .pain-check {
+            color: var(--accent);
+            font-size: 1.4rem;
+            min-width: 24px;
+        }
+
+        /* --- Philosophy Section --- */
+        .philosophy {
+            text-align: center;
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            margin: 0 1rem;
+            padding: 4rem 1.5rem;
+        }
+        
+        .philosophy h2 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* --- App Visualization (CSS Only) --- */
+        .app-demo {
+            margin: 3rem auto 2rem;
+            width: 240px;
+            background: #fff;
+            border-radius: 30px;
+            padding: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border: 4px solid #f0f0f0;
+            position: relative;
+        }
+        
+        .app-screen {
+            background: var(--bg-color);
+            border-radius: 20px;
+            padding: 15px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .graph-area {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            height: 150px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .bar-group {
+            text-align: center;
+            width: 30px;
+        }
+
+        .bar {
+            width: 100%;
+            background: var(--accent);
+            border-radius: 4px 4px 0 0;
+            transition: height 1.5s ease-out;
+            height: 0; /* JS triggers change */
+            opacity: 0.5;
+        }
+        
+        .bar.active {
+            opacity: 1;
+        }
+
+        .bar-label {
+            font-size: 0.6rem;
+            color: var(--text-sub);
+            margin-top: 4px;
+        }
+
+        .app-ui-header {
+            height: 10px;
+            width: 40%;
+            background: #eee;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        /* --- Case Study --- */
+        .case-stats {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-box {
+            flex: 1;
+            background: #fff;
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .arrow-right {
+            color: #ccc;
+            margin: 0 4px;
+        }
+
+        /* --- Space & Mood --- */
+        .space-section {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Placeholder for image */
+        .mood-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #F3EFEA 0%, #e6dfd6 100%);
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--card-color);
+            padding: 4rem 1.5rem 6rem; /* Bottom padding for scroll */
+            text-align: center;
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+            margin-top: 2rem;
+        }
+
+        .footer-logo {
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            color: var(--text-sub);
+        }
+
+        /* --- Animations --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo">Boost6</div>
+    </header>
+
+    <!-- First View -->
+    <section class="hero fade-in">
+        <span class="hero-subtitle">数字で“回復”を見える化する</span>
+        <h1 class="hero-title">
+            夜勤明けでも、<br>
+            ちゃんと<br>
+            眠れる体へ。
+        </h1>
+        <p class="hero-message">
+            疲れが抜けないのは、年齢のせいじゃありません。<br>
+            体が「回復モード」に入れていないだけ。
+        </p>
+
+        <a href="https://example.com/recovery.html" class="btn btn-primary">
+            今日の疲れを30秒で見える化<br>
+            <span style="font-size:0.8rem; font-weight:normal; margin-left:5px;">(無料Webアプリへ)</span>
+        </a>
+        
+        <a href="https://lin.ee/XXXXXXX" class="btn btn-secondary">
+            LINEで予約・相談する
+        </a>
+
+        <div class="hero-microcopy">
+            <span class="check-badge">来店前・施術後をスマホで記録</span>
+            <span class="check-badge">回復の変化をグラフで確認</span>
+            <span class="check-badge">無理な勧誘なし</span>
+            <span class="check-badge">一戸建て・完全予約制</span>
+        </div>
+    </section>
+
+    <!-- Pain Points -->
+    <section class="section pain-points fade-in">
+        <h2 class="text-center" style="margin-bottom: 2rem; font-size:1.4rem;">こんなお悩み<br>ありませんか？</h2>
+        <ul class="pain-list">
+            <li class="pain-item">
+                <span class="pain-check">●</span> 夜勤後、いつまでも眠りが浅い
+            </li>
+            <li class="pain-item">
+                <span class="pain-check">●</span> 朝起きても鉛のように重い
+            </li>
+            <li class="pain-item">
+                <span class="pain-check">●</span> 首や肩がガチガチで辛い
+            </li>
+            <li class="pain-item">
+                <span class="pain-check">●</span> マッサージでは翌日戻ってしまう
+            </li>
+            <li class="pain-item">
+                <span class="pain-check">●</span> 病院に行くほどではない不調
+            </li>
+        </ul>
+        <div class="text-center" style="margin-top: 3rem;">
+            <p>それは、体が<br><strong>「回復のスイッチ」</strong>を<br>失っているサインです。</p>
+        </div>
+    </section>
+
+    <!-- Solution / Philosophy -->
+    <section class="philosophy fade-in">
+        <p class="text-sub">Boost6の提案</p>
+        <h2>“整える整体”ではなく<br>“回復を記録する整体”</h2>
+        
+        <p style="text-align: left;">
+            ただ揉みほぐすだけでは、長年の夜勤疲労は抜けません。<br><br>
+            Boost6は、独自の「回復ログ」システムで、あなたの体の状態を数値化。<br>
+            感覚だけでなく、データで変化を実感できる新しい美容整体院です。
+        </p>
+
+        <!-- CSS Animated App Mockup -->
+        <div class="app-demo">
+            <div class="app-screen">
+                <div>
+                    <div class="app-ui-header"></div>
+                    <p style="font-size:0.7rem; color:#aaa; margin-bottom:10px;">Recovery Log</p>
+                    <h4 style="font-size:0.9rem;">疲労レベル推移</h4>
+                </div>
+                
+                <div class="graph-area" id="graphArea">
+                    <div class="bar-group">
+                        <div class="bar" data-height="80%"></div>
+                        <div class="bar-label">来店前</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar" data-height="60%"></div>
+                        <div class="bar-label">施術後</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bar active" data-height="30%" style="background-color: var(--accent-hover);"></div>
+                        <div class="bar-label">翌朝</div>
+                    </div>
+                </div>
+
+                <div style="text-align:center;">
+                    <span style="font-size:0.7rem; background:#eee; padding:3px 10px; border-radius:10px;">睡眠深度: 改善傾向</span>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-sub">
+            スマホで簡単記録。<br>
+            自分の体が「良くなっていく過程」が<br>
+            見えるから、自信が持てるようになります。
+        </p>
+    </section>
+
+    <!-- Case Study -->
+    <section class="section fade-in">
+        <h3 class="text-center" style="margin-bottom: 1.5rem;">ご利用者様の変化</h3>
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; margin-bottom:1rem;">
+                <span class="font-bold">40代 看護師</span>
+                <span class="text-sub">夜勤歴15年</span>
+            </div>
+            <p style="font-size:0.95rem;">
+                「休みの日に寝だめしても疲れが取れず、年齢のせいだと諦めていました。でも、ログを見て『ちゃんと回復できている』と分かって安心しました。」
+            </p>
+            <div class="case-stats">
+                <div class="stat-box">
+                    <span class="stat-label">疲労度</span>
+                    <span class="stat-value">8 <span class="arrow-right">→</span> 4</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">眠り</span>
+                    <span class="stat-value" style="font-size:1rem;">浅い <span class="arrow-right">→</span> 普通</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Space -->
+    <section class="section space-section fade-in">
+        <h2 class="text-center" style="margin-bottom: 2rem;">がんばる女性の<br>回復基地。</h2>
+        <div class="mood-image">
+            [静かで温かい施術室のイメージ]
+        </div>
+        <p>
+            誰にも邪魔されない、一戸建てのプライベート空間。<br>
+            ベッドは2台のみ。静かな時間の中で、深く呼吸ができる場所をご用意しています。<br>
+            <br>
+            施術後は、体が芯から温まり、その日の夜は驚くほど深く眠れるはずです。
+        </p>
+    </section>
+
+    <!-- Footer / CTA -->
+    <footer>
+        <h3 style="margin-bottom: 1.5rem;">あなたの体、<br>今どんな状態？</h3>
+        
+        <a href="https://example.com/recovery.html" class="btn btn-primary">
+            回復チェックしてみる
+        </a>
+        <p class="text-sub" style="font-size:0.8rem; margin: 1rem 0;">
+            まずは30秒で今の状態を知ることから。<br>
+            勧誘はありませんのでご安心ください。
+        </p>
+        
+        <div style="margin-top: 2rem;">
+            <a href="https://lin.ee/XXXXXXX" class="btn btn-secondary" style="background:transparent;">
+                LINEで回復相談する
+            </a>
+        </div>
+
+        <div class="footer-logo">
+            深層睡眠 × 美容整体院 Boost6<br>
+            © Boost6 All Rights Reserved.
+        </div>
+    </footer>
+</div>
+
+<script>
+    // Scroll Animation Observer
+    document.addEventListener("DOMContentLoaded", function() {
+        
+        // 1. Elements fade in on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const appearOptions = {
+            threshold: 0.2,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('visible');
+                    // Check if this section contains the graph
+                    if(entry.target.querySelector('#graphArea')) {
+                        activateGraph();
+                    }
+                    appearOnScroll.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        fadeElements.forEach(element => {
+            appearOnScroll.observe(element);
+        });
+
+        // 2. Graph Animation Logic
+        function activateGraph() {
+            const bars = document.querySelectorAll('.bar');
+            bars.forEach(bar => {
+                const targetHeight = bar.getAttribute('data-height');
+                // Use setTimeout to stagger or just wait a tiny bit
+                setTimeout(() => {
+                    bar.style.height = targetHeight;
+                }, 300);
+            });
+        }
+    });
+</script>
+
+</body>
+</html>
